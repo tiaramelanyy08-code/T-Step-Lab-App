@@ -503,7 +503,7 @@ async function api(path, options = {}) {
     const rawUser = String(body.username || body.email || "").trim().toLowerCase();
     const rawPass = String(body.password || "").trim();
 
-    if (rawUser === "admin@tsteplab.com" && rawPass === "admin123") {
+    if (rawUser === "admin@tsteplab.com" && rawPass === "AdminTstep#2026") {
       const user = { username: "admin@TStepLab.com", role: "admin", name: "Administrator" };
       sessionStorage.setItem("t-step-lab-user", JSON.stringify(user));
       sessionStorage.setItem("t-step-lab-role", "admin");
@@ -511,7 +511,7 @@ async function api(path, options = {}) {
       return { token: "client-token-admin", user };
     }
 
-    if (rawUser === "owner@tsteplab.com" && rawPass === "owner123") {
+    if (rawUser === "owner@tsteplab.com" && rawPass === "OwnerTstep#2026") {
       const user = { username: "owner@TStepLab.com", role: "owner", name: "Owner" };
       sessionStorage.setItem("t-step-lab-user", JSON.stringify(user));
       sessionStorage.setItem("t-step-lab-role", "owner");

@@ -92,7 +92,7 @@ Konfigurasi URL fungsi dan Publishable key untuk project ini berada di [`fronten
 5. Jalankan aplikasi:
    - **Windows:** klik dua kali `Buka T-Step Lab.bat`.
    - **Terminal:** dari folder proyek, jalankan `node backend\app.js`.
-6. Buka [http://localhost:3000](http://localhost:3000).
+6. Buka https://tiaramelanyy08-code.github.io/T-Step-Lab-App/.
 
 Backend juga mengenali variabel `SUPABASE_SERVICE_ROLE_KEY`. `SUPABASE_URL` wajib menunjuk ke project yang benar. `PORT` dapat dibiarkan menggunakan nilai bawaan `3000`.
 

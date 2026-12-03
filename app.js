@@ -809,11 +809,22 @@ function renderReport(orders) {
     const paymentMethod = order.payments?.length
       ? order.payments.map((payment) => payment.payment_method).join(", ")
       : order.payment_method || "-";
-    const customer = order.customers?.name || "Pelanggan";
+    const customer =
+      order.customer_name ||
+      order.customers?.name ||
+      (typeof state !== "undefined" && state.customers?.find((c) => c.id === order.customer_id)?.name) ||
+      (typeof customers !== "undefined" && customers?.find((c) => c.id === order.customer_id)?.name) ||
+      "Pelanggan";
+    const serviceLabel =
+      order.service_name ||
+      order.services?.name ||
+      (typeof state !== "undefined" && state.services?.find((s) => s.id === order.service_id)?.name) ||
+      (typeof services !== "undefined" && services?.find((s) => s.id === order.service_id)?.name) ||
+      "Layanan";
     const items = Array.isArray(order.items) && order.items.length
       ? order.items
       : [{
-        service_name: order.services?.name || "Layanan",
+          service_name: serviceLabel,
         shoe_type: order.shoe_type,
         shoe_brand: order.shoe_brand,
         shoe_size: order.shoe_size,

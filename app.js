@@ -1645,20 +1645,6 @@ function renderJournal(orders, cashbookEntries) {
       if (rpNode) rpNode.textContent = hasDebitLabel ? debitText : creditText;
     }
   });
-  if (debitEl) debitEl.textContent = debitText;
-  if (creditEl) creditEl.textContent = creditText;
-
-  // Fallback otomatis: cari kartu bertuliskan "Total debit" & "Total kredit" jika ID-nya berbeda
-  document.querySelectorAll("article, .card, .stat-card, div").forEach((box) => {
-    const label = box.firstElementChild?.textContent?.trim().toLowerCase();
-    if (label === "total debit" || label === "total kredit") {
-      const valueNode = Array.from(box.querySelectorAll("h2, h3, p, strong, span"))
-        .find((el) => el !== box.firstElementChild && /^Rp\s*[\d.,]+/i.test(el.textContent.trim()));
-      if (valueNode) {
-        valueNode.textContent = label === "total debit" ? debitText : creditText;
-      }
-    }
-  });
 
   if (journalEntries.length === 0) {
     body.innerHTML = '<tr><td class="empty-state" colspan="6">Belum ada entri jurnal.</td></tr>';

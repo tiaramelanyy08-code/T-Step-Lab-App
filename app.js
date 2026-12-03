@@ -530,7 +530,7 @@ async function api(path, options = {}) {
       return data;
     }
     if (path === "orders" && method === "GET") {
-      const { data, error } = await window.supabaseClient.from("orders").select("*").order("created_at", { ascending: false });
+      const { data, error } = await window.supabaseClient.from("orders").select("*, customers(name, phone), services(name, price)").order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     }

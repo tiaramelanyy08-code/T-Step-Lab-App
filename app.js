@@ -1609,15 +1609,42 @@ function renderJournal(orders, cashbookEntries) {
 
   journalEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || b.sequence - a.sequence);
 
-  const totalDebit = journalEntries.reduce((sum, entry) => sum + (Number(entry.debit) || 0), 0);
-  const totalCredit = journalEntries.reduce((sum, entry) => sum + (Number(entry.credit) || 0), 0);
+ const totalDebit = journalEntries.reduce((sum, entry) => {
+    const val = typeof entry.debit === "number" ? entry.debit : Number(String(entry.debit || 0).replace(/[^\d.-]/g, ""));
+    return sum + (Number.isFinite(val) ? val : 0);
+  }, 0);
+  const totalCredit = journalEntries.reduce((sum, entry) => {
+    const val = typeof entry.credit === "number" ? entry.credit : Number(String(entry.credit || 0).replace(/[^\d.-]/g, ""));
+    return sum + (Number.isFinite(val) ? val : 0);
+  }, 0);
+
   const countEl = document.querySelector("#journal-count");
   if (countEl) countEl.textContent = `${journalEntries.length} baris jurnal`;
 
   const debitText = rupiah.format(totalDebit);
   const creditText = rupiah.format(totalCredit);
-  const debitEl = document.querySelector("#journal-total-debit, #total-debit, [data-journal-debit]");
-  const creditEl = document.querySelector("#journal-total-credit, #total-credit, [data-journal-credit]");
+
+  // 1. Update berdasarkan ID standar maupun kemungkinan variasi ID
+  ["#journal-total-debit", "#journal-debit", "#total-debit", "#debit-total", "#jurnal-total-debit"].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = debitText;
+  });
+  ["#journal-total-credit", "#journal-credit", "#total-credit", "#credit-total", "#jurnal-total-credit"].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = creditText;
+  });
+
+  // 2. Fallback otomatis: cari kotak kartu yang memuat label "Total debit" dan "Total kredit"
+  document.querySelectorAll("article, section, div").forEach((card) => {
+    const hasDebitLabel = Array.from(card.children).some((c) => c.textContent.trim().toLowerCase() === "total debit");
+    const hasCreditLabel = Array.from(card.children).some((c) => c.textContent.trim().toLowerCase() === "total kredit");
+    if (hasDebitLabel || hasCreditLabel) {
+      const rpNode = Array.from(card.querySelectorAll("*")).find(
+        (n) => n.children.length === 0 && /^Rp\s*[\d.,]+$/i.test(n.textContent.trim())
+      );
+      if (rpNode) rpNode.textContent = hasDebitLabel ? debitText : creditText;
+    }
+  });
   if (debitEl) debitEl.textContent = debitText;
   if (creditEl) creditEl.textContent = creditText;
 
